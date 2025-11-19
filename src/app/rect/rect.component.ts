@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, model, output } from '@angular/core';
 import { Size } from '../size.model';
 
 @Component({
@@ -9,11 +9,12 @@ import { Size } from '../size.model';
   styleUrl: './rect.component.css',
 })
 export class RectComponent {
-  size = input.required<Size>();
-  sizeChange = output<Size>();
+  // size = input.required<Size>();
+  // sizeChange = output<Size>();
+  size = model.required<Size>();
 
   onReset() {
-    this.sizeChange.emit({
+    this.size.set({
       width: '200',
       height: '100',
     });
